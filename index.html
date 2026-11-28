@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Pages + GoDaddy Connection Test</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131a2e;
+      --surface-2: #1a233d;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 28px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      word-break: break-all;
+      color: var(--text);
+    }
+
+    .status-ok {
+      color: #86efac;
+    }
+
+    .status-warn {
+      color: #fcd34d;
+    }
+
+    .dns-box {
+      background: rgba(56, 189, 248, 0.07);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+
+    .dns-box h2 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: #bae6fd;
+    }
+
+    .dns-box ul {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: rgba(15, 23, 42, 0.75);
+      color: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.86em;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    button {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    button:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .ping-output {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="badge">
+      <span class="dot"></span>
+      <span>Site Live on GitHub Pages</span>
+    </div>
+
+    <h1>It Works! Your Site Is Online.</h1>
+    <p class="subtitle">
+      This sample page was pushed to <code>Omaromar2004/Test</code> to verify your GitHub Pages deployment and GoDaddy custom domain setup.
+    </p>
+
+    <section class="grid" aria-label="Live connection info">
+      <div class="card">
+        <div class="label">Current Hostname</div>
+        <div class="value" id="hostname">—</div>
+      </div>
+
+      <div class="card">
+        <div class="label">Domain Mode</div>
+        <div class="value" id="domain-mode">—</div>
+      </div>
+
+      <div class="card">
+        <div class="label">HTTPS / SSL Status</div>
+        <div class="value" id="ssl-status">—</div>
+      </div>
+    </section>
+
+    <section class="dns-box">
+      <h2>GoDaddy DNS Quick Reference</h2>
+      <ul>
+        <li><code>A</code> records for <code>@</code> → <code>185.199.108.153</code>, <code>185.199.109.153</code>, <code>185.199.110.153</code>, <code>185.199.111.153</code></li>
+        <li><code>CNAME</code> record for <code>www</code> → <code>Omaromar2004.github.io</code></li>
+        <li>GitHub Repo → <strong>Settings → Pages</strong> → Branch <code>main</code> / <code>(root)</code> → enter your custom domain &amp; check <strong>Enforce HTTPS</strong></li>
+      </ul>
+    </section>
+
+    <div class="actions">
+      <button type="button" id="test-btn">Run Quick JS Check</button>
+      <span class="ping-output" id="ping-output">Click to verify JavaScript is running.</span>
+    </div>
+
+    <footer>
+      <span>Repo: <code>Omaromar2004/Test</code></span>
+      <span id="loaded-at">Loaded: —</span>
+    </footer>
+  </main>
+
+  <script>
+    const host = window.location.hostname || "local file";
+    const protocol = window.location.protocol;
+    const isGitHubDomain = host.endsWith(".github.io");
+    const isLocal = protocol === "file:" || host === "localhost" || host === "127.0.0.1";
+
+    document.getElementById("hostname").textContent = host;
+
+    const modeEl = document.getElementById("domain-mode");
+    if (isLocal) {
+      modeEl.textContent = "Local Preview";
+      modeEl.className = "value status-warn";
+    } else if (isGitHubDomain) {
+      modeEl.textContent = "Default GitHub Pages URL";
+      modeEl.className = "value status-warn";
+    } else {
+      modeEl.textContent = "Custom Domain Connected";
+      modeEl.className = "value status-ok";
+    }
+
+    const sslEl = document.getElementById("ssl-status");
+    if (protocol === "https:") {
+      sslEl.textContent = "HTTPS Active (Secure)";
+      sslEl.className = "value status-ok";
+    } else {
+      sslEl.textContent = protocol.replace(":", "").toUpperCase() + " (Not HTTPS yet)";
+      sslEl.className = "value status-warn";
+    }
+
+    document.getElementById("loaded-at").textContent =
+      "Loaded: " + new Date().toLocaleString();
+
+    let clicks = 0;
+    document.getElementById("test-btn").addEventListener("click", () => {
+      clicks += 1;
+      document.getElementById("ping-output").textContent =
+        `JavaScript works! Checked ${clicks} time${clicks === 1 ? "" : "s"} on ${host}.`;
+    });
+  </script>
+</body>
+</html>
